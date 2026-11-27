@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Car Maintenance Log</title>
+</head>
+<body>
+  <main>
+    <h1><%= title %></h1>
+
+    <% if (services.length === 0) { %>
+      <p>No maintenance records yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col">Date</th>
+            <th scope="col">Mileage (km)</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% services.forEach((service) => { %>
+            <tr>
+              <td><%= service.serviceType %></td>
+              <td><%= service.serviceDate.toISOString().slice(0, 10) %></td>
+              <td><%= service.mileageKm.toLocaleString('en-CA') %></td>
+              <td><%= service.notes || '—' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>
