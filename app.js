@@ -9,6 +9,16 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+const mongoose = require('mongoose');
+const DB = require('./config/db');
+
+mongoose.connect(DB.URI)
+  .then(() => console.log('Connected to MongoDB:', mongoose.connection.name))
+  .catch((error) => {
+    console.error('MongoDB connection failed:', error.name);
+    process.exit(1);
+  });
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
