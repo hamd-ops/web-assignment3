@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Car Maintenance Log</title>
+</head>
+<body>
+  <main>
+    <h1><%= title %></h1>
+
+    <form action="/services/add" method="post">
+      <p>
+        <label for="serviceType">Service type</label>
+        <input id="serviceType" name="serviceType" type="text"
+               placeholder="e.g., Oil change" required>
+      </p>
+      <p>
+        <label for="serviceDate">Service date</label>
+        <input id="serviceDate" name="serviceDate" type="date" required>
+      </p>
+      <p>
+        <label for="mileageKm">Mileage (km)</label>
+        <input id="mileageKm" name="mileageKm" type="number"
+               min="0" step="1" required>
+      </p>
+      <p>
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </p>
+
+      <button type="submit">Save service</button>
+      <a href="/services">Cancel</a>
+    </form>
+  </main>
+</body>
+</html>

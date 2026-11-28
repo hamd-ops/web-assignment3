@@ -10,5 +10,16 @@ router.get('/', async (req, res, next) => {
     next(error);
   }
 });
-
+router.get('/add', (req, res) => {
+  res.render('Services/add', { title: 'Add Service' });
+});
+router.post('/add', async (req, res, next) => {
+  try {
+    const { serviceType, serviceDate, mileageKm, notes } = req.body;
+    await Service.create({ serviceType, serviceDate, mileageKm, notes });
+    res.redirect('/services');
+  } catch (error) {
+    next(error);
+  }
+});
 module.exports = router;
