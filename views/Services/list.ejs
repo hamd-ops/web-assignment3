@@ -1,19 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> | Car Maintenance Log</title>
-</head>
-<body>
-  <main>
-    <h1><%= title %></h1>
-    <a href="/services/add">Add service</a>
+<%- include('../partials/header') %>
 
-    <% if (services.length === 0) { %>
-      <p>maintencance stuff will show here</p>
-    <% } else { %>
-      <table>
+<main class="container py-5">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="mb-0"><%= title %></h1>
+    <a href="/services/add" class="btn fw-semibold"
+       style="background-color: #d2ff00; color: #11130f;">
+      Add service
+    </a>
+  </div>
+  <% if (services.length === 0) { %>
+    <p>No maintenance records yet. Select “Add service” to log your first one.</p>
+  <% } else { %>
+    <div class="table-responsive rounded-3">
+      <table class="table table-dark table-striped align-middle mb-0">
+        <caption class="visually-hidden">Vehicle maintenance history</caption>
         <thead>
           <tr>
             <th scope="col">Service</th>
@@ -26,22 +26,31 @@
         <tbody>
           <% services.forEach((service) => { %>
             <tr>
-              <td><%= service.serviceType %></td>
-              <td><%= service.serviceDate.toISOString().slice(0, 10) %></td>
+              <th scope="row"><%= service.serviceType %></th>
+              <td class="text-nowrap"><%= service.serviceDate.toISOString().slice(0, 10) %></td>
               <td><%= service.mileageKm.toLocaleString('en-CA') %></td>
               <td><%= service.notes || '—' %></td>
               <td>
-                <a href="/services/edit/<%= service._id %>">Edit</a>
-                <form action="/services/delete/<%= service._id %>" method="post"
-                onsubmit="return confirm('Delete this maintenance record?');">
-                <button type="submit">Delete</button>
-                </form>
+                <div class="d-flex align-items-center gap-2">
+                  <a href="/services/edit/<%= service._id %>"
+                     class="btn btn-sm btn-outline-light">
+                    Edit
+                  </a>
+                  <form action="/services/delete/<%= service._id %>"
+                        method="post"
+                        class="m-0"
+                        onsubmit="return confirm('Delete this maintenance record?');">
+                    <button type="submit" class="btn btn-sm btn-danger">
+                      Delete
+                    </button>
+                  </form>
+                </div>
               </td>
             </tr>
           <% }); %>
         </tbody>
       </table>
-    <% } %>
-  </main>
-</body>
-</html>
+    </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

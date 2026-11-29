@@ -1,8 +1,255 @@
+:root {
+  --page-bg: #11130f;
+  --panel-bg: #181a16;
+  --panel-light: #282c20;
+  --border: #414735;
+  --lime: #d2ff00;
+  --text: #ebeee0;
+  --muted: #c8cbbd;
+}
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Verdana, sans-serif;
+  background: radial-gradient(ellipse at top right, var(--panel-light), var(--page-bg) 60%);
+  color: var(--text);
+}
+
+header,
+main,
+footer {
+  width: min(92%, 1100px);
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+main p {
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 a {
-  color: #00B7FF;
+  color: var(--lime);
+}
+
+a:hover {
+  color: #e4ff70;
+}
+
+
+header {
+  padding-top: 1.25rem;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+header nav a {
+  padding-block: 0.25rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+main:has(> a[href="/services"]) > p {
+  max-width: 55ch;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+main > a[href="/services"],
+main > a[href="/services/add"] {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--lime);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main > a[href="/services"] {
+  background-color: var(--lime);
+  color: var(--page-bg);
+}
+
+main > a[href="/services/add"] {
+  color: var(--lime);
+}
+
+main > a[href="/services/add"]:hover {
+  background-color: var(--panel-light);
+}
+
+.button-lime {
+  --bs-btn-color: var(--page-bg);
+  --bs-btn-bg: var(--lime);
+  --bs-btn-border-color: var(--lime);
+  --bs-btn-hover-color: var(--page-bg);
+  --bs-btn-hover-bg: #e4ff70;
+  --bs-btn-hover-border-color: #e4ff70;
+  --bs-btn-active-color: var(--page-bg);
+  --bs-btn-active-bg: #c0e800;
+  --bs-btn-active-border-color: #c0e800;
+  --bs-btn-focus-shadow-rgb: 210, 255, 0;
+  font-weight: 600;
+}
+
+.table-responsive {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.table.table-dark {
+  --bs-table-color: var(--text);
+  --bs-table-bg: var(--panel-bg);
+  --bs-table-striped-color: var(--text);
+  --bs-table-striped-bg: #20231b;
+  --bs-table-border-color: var(--border);
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: var(--panel-light);
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.service-form {
+  max-width: 42rem;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border);
+}
+
+.service-form .form-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.service-form .form-control {
+  padding: 0.7rem 0.85rem;
+  background-color: var(--page-bg);
+  border-color: #667052;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.service-form .form-control::placeholder {
+  color: var(--muted);
+}
+
+.service-form .form-control:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 0.2rem rgb(210 255 0 / 15%);
+}
+
+.service-form textarea {
+  resize: vertical;
+}
+
+footer {
+  margin-top: 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 576px) {
+  header nav {
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+header nav {
+  justify-content: center;
+}
+
+main,
+footer {
+  text-align: center;
+}
+
+main > p {
+  margin-inline: auto;
+}
+
+main > .d-flex.justify-content-between {
+  flex-direction: column;
+  align-items: center;
+}
+
+.service-form {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.service-form label {
+  display: block;
+  text-align: center;
+}
+
+.service-form .form-control {
+  text-align: left;
+}
+
+.service-form > .d-flex,
+.table td > .d-flex {
+  justify-content: center;
+}
+
+.table-responsive {
+  margin-inline: auto;
+}
+
+.table th,
+.table td {
+  text-align: center;
+  vertical-align: middle;
 }
