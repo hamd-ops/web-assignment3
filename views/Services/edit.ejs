@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Car Maintenance Log</title>
+</head>
+<body>
+  <main>
+    <h1><%= title %></h1>
+
+    <form action="/services/edit/<%= service._id %>" method="post">
+      <p>
+        <label for="serviceType">Service type</label>
+        <input id="serviceType" name="serviceType" type="text"
+               value="<%= service.serviceType %>" required>
+      </p>
+
+      <p>
+        <label for="serviceDate">Service date</label>
+        <input id="serviceDate" name="serviceDate" type="date"
+               value="<%= service.serviceDate.toISOString().slice(0, 10) %>" required>
+      </p>
+
+      <p>
+        <label for="mileageKm">Mileage (km)</label>
+        <input id="mileageKm" name="mileageKm" type="number"
+               value="<%= service.mileageKm %>" min="0" step="1" required>
+      </p>
+
+      <p>
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="3"><%= service.notes || '' %></textarea>
+      </p>
+
+      <button type="submit">Save changes</button>
+      <a href="/services">Cancel</a>
+    </form>
+  </main>
+</body>
+</html>

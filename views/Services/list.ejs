@@ -9,6 +9,7 @@
   <main>
     <h1><%= title %></h1>
     <a href="/services/add">Add service</a>
+
     <% if (services.length === 0) { %>
       <p>No maintenance records yet.</p>
     <% } else { %>
@@ -19,6 +20,7 @@
             <th scope="col">Date</th>
             <th scope="col">Mileage (km)</th>
             <th scope="col">Notes</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -28,6 +30,9 @@
               <td><%= service.serviceDate.toISOString().slice(0, 10) %></td>
               <td><%= service.mileageKm.toLocaleString('en-CA') %></td>
               <td><%= service.notes || '—' %></td>
+              <td>
+                <a href="/services/edit/<%= service._id %>">Edit</a>
+              </td>
             </tr>
           <% }); %>
         </tbody>
