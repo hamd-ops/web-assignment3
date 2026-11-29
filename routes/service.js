@@ -54,4 +54,18 @@ router.post('/edit/:id', async (req, res, next) => {
     next(error);
   }
 });
+
+router.post('/delete/:id', async (req, res, next) => {
+  try {
+    const service = await Service.findByIdAndDelete(req.params.id);
+
+    if (!service) {
+      return res.status(404).send('Service record not found.');
+    }
+
+    res.redirect('/services');
+  } catch (error) {
+    next(error);
+  }
+});
 module.exports = router;

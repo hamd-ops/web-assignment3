@@ -11,7 +11,7 @@
     <a href="/services/add">Add service</a>
 
     <% if (services.length === 0) { %>
-      <p>No maintenance records yet.</p>
+      <p>maintencance stuff will show here</p>
     <% } else { %>
       <table>
         <thead>
@@ -32,6 +32,10 @@
               <td><%= service.notes || '—' %></td>
               <td>
                 <a href="/services/edit/<%= service._id %>">Edit</a>
+                <form action="/services/delete/<%= service._id %>" method="post"
+                onsubmit="return confirm('Delete this maintenance record?');">
+                <button type="submit">Delete</button>
+                </form>
               </td>
             </tr>
           <% }); %>
