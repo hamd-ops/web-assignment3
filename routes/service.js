@@ -10,6 +10,15 @@ router.get('/', async (req, res, next) => {
     next(error);
   }
 });
+
+router.use((req, res, next) => {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+
+  return res.status(401).send('Please sign in to add, edit or delete a service.');
+});
+
 router.get('/add', (req, res) => {
   res.render('Services/add', { title: 'Add Service' });
 });
